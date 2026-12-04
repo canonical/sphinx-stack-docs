@@ -127,7 +127,7 @@ documentation:
 % LINKS
 
 [Mermaid version]: https://unpkg.com/browse/mermaid/
-[Mermaid configuration values]: https://sphinxcontrib-mermaid-demo.readthedocs.io/en/latest/#config-values
+[Mermaid configuration values]: https://sphinxcontrib-mermaid-demo.readthedocs.io/en/latest/src/configuration.html
 [Mermaid - Diagram syntax]: https://mermaid.js.org/intro/syntax-reference.html
 [pre-defined Mermaid theme]: https://mermaid.js.org/syntax/timeline.html#themes
 [`classDef` keyword]: https://mermaid.js.org/syntax/stateDiagram.html#styling-with-classdefs
