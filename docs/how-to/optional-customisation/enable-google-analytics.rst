@@ -8,8 +8,8 @@ Enable Google Analytics
 
 .. attention::
 
-   Since the move to the Ulwazi theme, custom ``_templates`` overrides are not applied.
-   Use the configuration-based method described in
+   Since the move to the Ulwazi theme, the ``header.html`` and ``footer.html`` overrides
+   described on this page are not applied. Use the configuration-based method described in
    :ref:`Use Google Analytics on Ulwazi <use-google-analytics-on-ulwazi>` instead.
 
 Many documentation sites collect page view and user behavior data with Google Analytics.
@@ -157,7 +157,7 @@ To customise the Google Tag Manager container on Ulwazi, set the ``tag_id`` key 
     }
 
 If you keep the default setup, pages are tagged with Canonical's shared container
-(``GTM-N384JMX2``). We are adopting this new tag across all our documentation, replacing the older
-one (``GTM-KNX3CJC``). See
-[Change Google tag PR](https://github.com/canonical/ulwazi/pull/153/changes#diff-d319cc33128be4fb7680df1d6c03e74b4c24d5de70ce8f02884611d449dc3c1dR119)
-in the Ulwazi repository.
+(``GTM-N384JMX2``), which replaces the older ``GTM-KNX3CJC`` container across Canonical
+documentation. See `Analytics: the GTM container is not yours
+<https://documentation.ubuntu.com/ulwazi/content/troubleshooting/#analytics-the-gtm-container-is-not-yours>`__
+in the Ulwazi documentation.

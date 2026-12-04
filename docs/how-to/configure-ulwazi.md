@@ -54,7 +54,7 @@ automatically.
 ```{note}
 Keep `"ulwazi"` as the first entry in the `extensions` list. Its position matters:
 some extensions added later in this guide (notably `sphinx_modern_pdf_style`) only
-work when Ulwazi is loaded before them.
+work when Ulwazi is listed before them.
 ```
 
 If your project declares edit and view links through the `html_theme_options` dictionary
@@ -117,10 +117,12 @@ most common customisations in configuration values instead: analytics runs by de
 (customise it with the `tag_id` key), the tracker-settings link is part of the default
 footer, and external resources can be linked through the `help_links` panel. If you
 still need custom HTML templates, port the relevant markup to override the template
-names Ulwazi actually calls (for example `sections/header.html`). See the [Ulwazi
-configuration
-reference](https://documentation.ubuntu.com/ulwazi/content/configuration/) for details,
-and verify your customisations page by page after the migration.
+names Ulwazi actually calls (for example `sections/header.html`). A leftover
+`page.html` override is different: Ulwazi also has a `page.html`, and an override that
+extends `furo/page.html` fails the build with a `TemplateNotFound` error. See the
+[Ulwazi troubleshooting
+page](https://documentation.ubuntu.com/ulwazi/content/troubleshooting/#legacy-templates-header-html-and-footer-html-overrides-do-nothing)
+for details, and verify your customisations page by page after the migration.
 
 To ensure that a persistent element tells users they're looking at product docs, append
 "documentation" to the `project` string. This gets rendered on the banner and will serve
@@ -143,15 +145,11 @@ Then, update the `html_title` variable that gets appended to each page's title.
 ```
 
 ```{note}
-After this change, check the rendered root page and the feedback button. Known Ulwazi
-issues can duplicate visible strings when the `project` already ends with
-"documentation": the root page `<title>` may render the title twice
+Use Ulwazi 1.0.3 or later. Earlier 1.0 releases duplicate visible strings when the
+`project` ends with "documentation": the root page `<title>` renders the title twice
 ([ulwazi#202](https://github.com/canonical/ulwazi/issues/202)), and the feedback issue
-template may produce "MyProject documentation documentation"
-([ulwazi#203](https://github.com/canonical/ulwazi/issues/203)). Track the linked
-issues for fixes; if the duplication bothers you before a fix lands, check whether
-your root page looks acceptable and keep the trailing "documentation" in place, since
-removing it also changes the banner and page suffixes.
+template produces "MyProject documentation documentation"
+([ulwazi#203](https://github.com/canonical/ulwazi/issues/203)).
 ```
 
 The rest of the Ulwazi configuration is done in the configuration file's `html_context`
@@ -194,10 +192,11 @@ Some removed keys still work in Ulwazi and may be worth keeping:
   `"product_page"` entry (without the `https://` prefix, for example
   `"canonical.com/data/kafka"`). The banner link to your product uses it.
 - If your documentation doesn't live on the `main` branch or isn't stored under
-  `docs/`, keep `"repo_branch"` or `"repo_folder"`. The legacy
-  `repo_default_branch` key is ignored by Ulwazi; rename it to `repo_branch`.
-  On Read the Docs branch builds, Ulwazi derives the correct branch
-  automatically.
+  `docs/`, keep `"repo_branch"` or `"repo_folder"`. Rename the legacy
+  `repo_default_branch` key to `repo_branch`: Ulwazi 1.0.3 and later still read it,
+  but produce a deprecation warning that fails builds that treat warnings as
+  errors, and earlier releases ignore it. On Read the Docs branch builds, Ulwazi
+  derives the correct branch automatically.
 
 Next, add the following entries to configure the banner:
 
@@ -313,6 +312,10 @@ are needed for this update -- the `docs/requirements.txt` file you already edite
 what Read the Docs installs.
 
 ## Report Ulwazi issues
+
+Before filing a report, check the [Ulwazi troubleshooting
+page](https://documentation.ubuntu.com/ulwazi/content/troubleshooting/), which collects
+known migration problems and their workarounds.
 
 If you run into a bug or a rendering problem during or after the migration, report it to
 the Ulwazi repository: [file a GitHub issue on
