@@ -8,6 +8,26 @@ myst:
 
 # Use custom HTML templates
 
+```{attention}
+This page describes overriding templates in the **previous (Furo-based)** theme. With
+the Ulwazi theme, these overrides no longer work as described:
+
+- Ulwazi doesn't use the `header.html` and `footer.html` template names, so overrides
+  with these names are silently ignored. Ulwazi renders `sections/header.html` and
+  `sections/footer.html` instead.
+- Ulwazi has its own `page.html`, so a `page.html` override still replaces it. An
+  override copied from the previous theme extends `furo/page.html`, which no longer
+  exists, and fails the build with a `TemplateNotFound` error. Extend `!page.html`
+  instead.
+
+See the
+[Ulwazi configuration reference](https://documentation.ubuntu.com/ulwazi/content/configuration/)
+for the configuration options that replace most of these customisations, and the
+[Ulwazi troubleshooting
+page](https://documentation.ubuntu.com/ulwazi/content/troubleshooting/#legacy-templates-header-html-and-footer-html-overrides-do-nothing)
+for porting template overrides that have no configuration equivalent.
+```
+
 If the default template in the Sphinx Stack doesn't fully meet your needs -- whether you
 want a unique layout, a custom header or footer, or a specialized sidebar for certain
 pages -- you can create and use a custom template for your project.
