@@ -34,7 +34,7 @@ Before you start, make sure that you have ``make``, ``python3``, ``python3-venv`
     sudo apt update
     sudo apt install make python3 python3-venv python3-pip
 
-Using Sphinx Stack on Windows
+Build the Sphinx Stack on Windows
 -----------------------------
 
 The installation instructions in this guide use Ubuntu's ``apt`` package manager. 
