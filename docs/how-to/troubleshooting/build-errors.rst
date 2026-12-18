@@ -8,6 +8,57 @@ Build errors
 
 In this guide, you will find information on how to troubleshoot local or GitHub PR build errors that may occur when building a documentation set.
 
+PDF build stalls while downloading a remote image
+-------------------------------------------------
+
+The PDF build stops making progress while downloading an image referenced by a
+remote URL. On Read the Docs, the build may eventually hit its time limit
+without identifying the image.
+
+Probable cause
+~~~~~~~~~~~~~~
+
+Sphinx's LaTeX builder downloads remote images to include them in the PDF. In
+affected Sphinx versions, this request has no timeout, so an unresponsive
+image host can stall the build. ``linkcheck_timeout`` and
+``intersphinx_timeout`` do not control remote image downloads.
+
+Resolution
+~~~~~~~~~~
+
+If possible, save the image in your documentation source and reference it by
+its relative path. This avoids contacting the remote host during the PDF
+build.
+
+If the image must remain remote, you can add this temporary workaround to
+``conf.py``. It applies a 10-second connection timeout and a 20-second read
+timeout to Requests calls that do not already specify a timeout:
+
+.. code-block:: python
+
+   import functools
+
+   import requests
+
+   if not getattr(requests.Session.request, "_docs_timeout", False):
+       _orig_request = requests.Session.request
+
+       @functools.wraps(_orig_request)
+       def _request_with_timeout(self, method, url, *args, **kwargs):
+           if len(args) <= 6 and "timeout" not in kwargs:
+               kwargs["timeout"] = (10, 20)
+           return _orig_request(self, method, url, *args, **kwargs)
+
+       _request_with_timeout._docs_timeout = True
+       requests.Session.request = _request_with_timeout
+
+Rebuild the PDF and check the log for a ``Could not fetch remote image``
+warning if a download times out. The workaround does not restore an image
+that Sphinx cannot download, and builds configured to treat warnings as
+errors may still fail. Remove it after upgrading to a Sphinx release that
+fixes `the remote image timeout issue
+<https://github.com/sphinx-doc/sphinx/issues/14963>`__.
+
 'Module not found' error
 ------------------------
 
