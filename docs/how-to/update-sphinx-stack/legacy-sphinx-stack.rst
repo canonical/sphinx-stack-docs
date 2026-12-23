@@ -17,8 +17,9 @@ maintenance concerns when managing your documentation.
 
 .. note::
 
-    If ``canonical_sphinx`` is included under ``extensions`` in your ``conf.py`` file,
-    you are already using an extension-based Sphinx Stack. Follow the guide on
+    If ``canonical_sphinx`` or ``ulwazi`` is included under ``extensions`` in your
+    ``conf.py`` file, you are already using an extension-based Sphinx Stack. Follow the
+    guide on
     :ref:`updating the new Sphinx Stack <update-new-sphinx-stack>`.
 
 
@@ -40,7 +41,7 @@ In your project repository, check out the `pre-extension release tag
     :class: note
 
     Checking out a tag leaves your repository in a `detached HEAD state
-    <https://git-scm.com/docs/git-checkout#_detached_head>`_. Before proceeding, create
+    <https://git-scm.com/docs/git-checkout#DETACHED_HEAD>`_. Before proceeding, create
     a new branch:
 
     .. code-block:: bash
