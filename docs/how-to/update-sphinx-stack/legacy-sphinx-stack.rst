@@ -40,7 +40,7 @@ In your project repository, check out the `pre-extension release tag
     :class: note
 
     Checking out a tag leaves your repository in a `detached HEAD state
-    <https://git-scm.com/docs/git-checkout#_detached_head>`_. Before proceeding, create
+    <https://git-scm.com/docs/git-checkout#DETACHED_HEAD>`_. Before proceeding, create
     a new branch:
 
     .. code-block:: bash
